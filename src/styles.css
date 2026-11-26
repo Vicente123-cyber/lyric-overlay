@@ -1,0 +1,199 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+#overlay-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: transparent;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+#overlay-box.edit-mode {
+  background: rgba(18, 18, 22, 0.78);
+  border: 2px dashed #1db954;
+  cursor: grab;
+}
+
+#overlay-box.edit-mode:active {
+  cursor: grabbing;
+}
+
+#edit-toolbar {
+  width: 100%;
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #b3b3b3;
+  z-index: 2;
+}
+
+#overlay-box.edit-mode #edit-toolbar {
+  display: flex;
+}
+
+/* Oculta el texto de ayuda si haces el recuadro muy estrecho */
+@media (max-width: 410px) {
+  .drag-hint {
+    display: none;
+  }
+  #edit-toolbar {
+    justify-content: flex-end;
+  }
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+}
+
+button {
+  background: #282828;
+  color: #ffffff;
+  border: 1px solid #404040;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover {
+  background: #1db954;
+  color: #000000;
+  border-color: #1db954;
+}
+
+#btn-close:hover {
+  background: #e22134;
+  border-color: #e22134;
+  color: #ffffff;
+}
+
+button.listening {
+  background: #e22134;
+  border-color: #e22134;
+  color: #ffffff;
+}
+
+#lyrics-viewport {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000000 20%,
+    #000000 80%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000000 20%,
+    #000000 80%,
+    transparent 100%
+  );
+}
+
+#lyrics-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Tamaño fijo de fuente con salto de línea responsivo */
+.lyric-line {
+  width: 90%;
+  text-align: center;
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #ffffff;
+  opacity: 0.22;
+  transform: scale(0.85);
+  filter: blur(0.4px);
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.95),
+    0 0 10px rgba(0, 0, 0, 0.85),
+    1px 1px 2px #000000;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease,
+    filter 0.35s ease;
+  will-change: transform, opacity;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.lyric-line.near {
+  opacity: 0.58;
+  transform: scale(0.92);
+  filter: blur(0px);
+}
+
+.lyric-line.active {
+  opacity: 1;
+  transform: scale(1.06);
+  filter: blur(0px);
+}
+
+/* Indicador en la esquina inferior derecha para redimensionar */
+#resize-handle {
+  display: none;
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  z-index: 3;
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    #1db954 50%,
+    #1db954 62%,
+    transparent 62%,
+    transparent 74%,
+    #1db954 74%,
+    #1db954 86%,
+    transparent 86%
+  );
+}
+
+#overlay-box.edit-mode #resize-handle {
+  display: block;
+}

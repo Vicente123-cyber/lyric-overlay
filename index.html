@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lyrics Overlay</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <main id="overlay-box" class="edit-mode" data-tauri-drag-region>
+      <div id="edit-toolbar" data-tauri-drag-region>
+        <span class="drag-hint" data-tauri-drag-region>✥ Arrastra para mover</span>
+        <div class="controls">
+          <button id="btn-bind-key" type="button">Tecla: F8</button>
+          <button id="btn-lock" type="button">Fijar en juego</button>
+          <button id="btn-close" type="button" title="Cerrar aplicación">✕</button>
+        </div>
+      </div>
+
+      <div id="lyrics-viewport" data-tauri-drag-region>
+        <div id="lyrics-track" data-tauri-drag-region>
+          <p class="lyric-line active" data-tauri-drag-region>Reproduce una canción para comenzar</p>
+        </div>
+      </div>
+
+      <div id="resize-handle" title="Arrastra para ajustar tamaño"></div>
+    </main>
+  </body>
+</html>
